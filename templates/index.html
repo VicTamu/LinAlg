@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Linear Algebra Calculator</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+	<header>
+		<h1>Linear Algebra Calculator</h1>
+		<p>Simple UI, Python-powered calculations (SymPy)</p>
+	</header>
+
+	<main>
+		<section class="card">
+			<h2>Basic Calculator</h2>
+			<div class="row">
+				<input id="calc-input" type="text" placeholder="e.g., (2+3)^2/5 + sqrt(2)" />
+				<select id="calc-mode">
+					<option value="standard">Standard</option>
+					<option value="a_plus_bi">a+bi form</option>
+					<option value="polynomial">Polynomial</option>
+				</select>
+				<input id="calc-var" type="text" placeholder="var (e.g., x)" style="display:none; min-width: 100px;" />
+				<button id="calc-run">Calculate</button>
+			</div>
+			<pre id="calc-output" class="output"></pre>
+			<p style="color:#94a3b8; font-size: 12px; margin-top: 6px;">
+				Tip: You can also paste phrases like: <em>Simplify to a+bi Form: ((6 - (sqrt -18))/3)</em>
+				<br />
+				Polynomial mode accepts equations like: <em>x^2 - 5x + 6 = 0</em>
+			</p>
+		</section>
+
+		<section class="card">
+			<h2>Linear Algebra Operations</h2>
+			<div class="row">
+				<label for="op-select">Operation:</label>
+				<select id="op-select">
+					<option value="rref">Row Reduce to RREF</option>
+					<option value="solve_ax_b">Solve A x = b</option>
+					<option value="consistency_and_general_solution">Consistency and General Solution</option>
+					<option value="rank_nullity">Rank and Nullity</option>
+					<option value="determinant">Determinant</option>
+					<option value="inverse">Inverse Matrix</option>
+					<option value="column_and_null_space">Column Space and Null Space</option>
+					<option value="basis_of_span">Basis of Span (vectors)</option>
+					<option value="linear_dependence">Linear Dependence (vectors)</option>
+					<option value="multiply">Multiply A * B</option>
+					<option value="apply_transform">Apply Transform y = A x</option>
+					<option value="standard_matrix_from_images">Standard Matrix from images of basis</option>
+					<option value="nonsingular_characterizations">Nonsingular Characterizations</option>
+					<option value="characteristic_polynomial">Characteristic Polynomial</option>
+					<option value="eigenspace_basis">Eigenspace Basis for eigenvalue</option>
+					<option value="solve_homogeneous">Solve Homogeneous System A x = 0</option>
+					<option value="coords_to_standard">Change coords: [x]_B -> x</option>
+					<option value="standard_to_coords">Change coords: x -> [x]_B</option>
+					<option value="rank_and_nullspace_and_colspace">Rank, Nullspace, Columnspace</option>
+				</select>
+			</div>
+
+			<div id="inputs">
+				<div class="field" data-field="A">
+					<label>Matrix A (e.g., [[1,2],[3,4]])</label>
+					<textarea id="A" rows="3" placeholder="[[1,2],[3,4]]"></textarea>
+				</div>
+				<div class="field" data-field="B">
+					<label>Matrix B (e.g., [[5,6],[7,8]])</label>
+					<textarea id="B" rows="3" placeholder="[[5,6],[7,8]]"></textarea>
+				</div>
+				<div class="field" data-field="b">
+					<label>Vector b (e.g., [1,2])</label>
+					<textarea id="b" rows="2" placeholder="[1,2]"></textarea>
+				</div>
+				<div class="field" data-field="x">
+					<label>Vector x (e.g., [1,2])</label>
+					<textarea id="x" rows="2" placeholder="[1,2]"></textarea>
+				</div>
+				<div class="field" data-field="vectors">
+					<label>Vectors (list, e.g., [[1,0],[0,1],[1,1]])</label>
+					<textarea id="vectors" rows="3" placeholder="[[1,0],[0,1]]"></textarea>
+				</div>
+				<div class="field" data-field="images">
+					<label>Images of basis vectors (columns) (e.g., [[1,0],[0,1]])</label>
+					<textarea id="images" rows="3" placeholder="[[1,0],[0,1]]"></textarea>
+				</div>
+				<div class="field" data-field="coords">
+					<label>Coordinates [x]_B (e.g., [3, -2])</label>
+					<textarea id="coords" rows="2" placeholder="[3,-2]"></textarea>
+				</div>
+				<div class="field" data-field="lambda">
+					<label>Eigenvalue λ (e.g., 2)</label>
+					<input id="lambda" type="text" placeholder="2" />
+				</div>
+			</div>
+
+			<div class="row">
+				<button id="op-run">Compute</button>
+				<button id="op-fill-example" class="secondary">Fill Example</button>
+			</div>
+			<pre id="op-output" class="output"></pre>
+		</section>
+	</main>
+
+	<footer>
+		<p>Built with Flask + SymPy. JSON-like inputs. Keep it simple.</p>
+	</footer>
+
+	<script src="{{ url_for('static', filename='app.js') }}"></script>
+	<script>
+		// Initialize on load
+		window.addEventListener('DOMContentLoaded', () => {
+			window.LA.init();
+		});
+	</script>
+</body>
+</html>
+
