@@ -1,5 +1,6 @@
 window.LA = (() => {
 	const $ = (id) => document.getElementById(id);
+	const API_BASE = (typeof window !== 'undefined' && window.LA_API_BASE) ? window.LA_API_BASE : '';
 
 	const FIELDS_BY_OP = {
 		rref: ["A"],
@@ -79,7 +80,7 @@ window.LA = (() => {
 	}
 
 	async function postJSON(url, payload) {
-		const res = await fetch(url, {
+		const res = await fetch(API_BASE + url, {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify(payload),
