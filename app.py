@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Tuple, Union
 import re
 
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, request, send_file
 from sympy import (
 	Rational,
 	Symbol,
@@ -117,7 +117,7 @@ def _preprocess_calc_expression(expr: str) -> Tuple[str, bool, bool]:
 
 @app.get("/")
 def index():
-	return render_template("index.html")
+	return send_file("index.html")
 
 
 @app.post("/api/calc")
